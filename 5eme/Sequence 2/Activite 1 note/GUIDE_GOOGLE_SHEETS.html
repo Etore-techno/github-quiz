@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Installation — Activité 1 et Google Sheets</title>
+<style>body{max-width:900px;margin:36px auto;font-family:Arial,sans-serif;line-height:1.45;color:#17213a}h1{color:#102a92}h2{margin-top:30px;color:#102a92}code{background:#edf1ff;padding:2px 5px;border-radius:4px}li{margin:8px 0}.note{padding:14px 18px;background:#fff5d8;border-left:5px solid #d58a00}</style></head>
+<body>
+<h1>Installer la sauvegarde de l’Activité 1</h1>
+<p>La page enregistre d’abord la progression dans le navigateur. Une fois Google Sheets configuré, elle enregistre aussi après chaque réponse validée et peut reprendre une activité sur un autre ordinateur.</p>
+
+<h2>1. Créer le tableur</h2>
+<ol>
+  <li>Créez un tableur Google Sheets, par exemple <strong>5e — Activité 1 — Formes d’énergie</strong>.</li>
+  <li>Dans le tableur, ouvrez <strong>Extensions → Apps Script</strong>.</li>
+  <li>Supprimez le contenu de <code>Code.gs</code>, puis collez tout le contenu du fichier <code>Google_Sheets_Activite_1.gs</code>.</li>
+  <li>Enregistrez. Dans la liste des fonctions, choisissez <code>initialiserFeuilles</code>, puis cliquez sur Exécuter. Acceptez les autorisations demandées.</li>
+</ol>
+<p>Cinq onglets sont créés : <code>5e1</code>, <code>5e2</code>, <code>5e3</code>, <code>5e4</code> et <code>5e5</code>. Chaque élève est inscrit sur sa propre ligne ; la note finale est directement en colonne C.</p>
+
+<h2>2. Publier le script</h2>
+<ol>
+  <li>Cliquez sur <strong>Déployer → Nouveau déploiement</strong>.</li>
+  <li>Choisissez le type <strong>Application Web</strong>.</li>
+  <li>Pour « Exécuter en tant que », sélectionnez <strong>Moi</strong>.</li>
+  <li>Pour l’accès, sélectionnez <strong>Toute personne</strong>. Les élèves ne doivent pas avoir à se connecter à un compte Google.</li>
+  <li>Cliquez sur Déployer et copiez l’adresse Web qui se termine par <code>/exec</code>.</li>
+</ol>
+<p class="note"><strong>Important :</strong> ne copiez pas l’adresse qui se termine par <code>/dev</code>. Elle ne fonctionne que pour vous.</p>
+
+<h2>3. Relier l’activité au tableur</h2>
+<ol>
+  <li>Dans l’activité, ouvrez <code>assets/js/google-sheets-config.js</code>.</li>
+  <li>Collez l’adresse Web entre les guillemets après <code>WEB_APP_URL:</code>.</li>
+  <li>Si vos classes n’ont pas les noms 5e1 à 5e5, modifiez exactement la liste <code>CLASSES</code> dans ce même fichier <em>et</em> dans <code>Google_Sheets_Activite_1.gs</code>, puis relancez <code>initialiserFeuilles</code>.</li>
+</ol>
+
+<h2>Fonctionnement</h2>
+<ul>
+  <li>Les élèves indiquent leur classe, nom et prénom avant de démarrer. Un second élève peut être ajouté pour un binôme.</li>
+  <li>La même note finale est inscrite sur la ligne de chaque membre du binôme.</li>
+  <li>Les points, la question atteinte et la progression complète sont enregistrés après chaque validation.</li>
+  <li>La fermeture d’un onglet, du navigateur ou de la session déclenche une confirmation tant que l’activité n’est pas terminée.</li>
+  <li>Pour reprendre sur un autre poste, les élèves saisissent exactement les mêmes informations d’identification.</li>
+</ul>
+</body></html>
